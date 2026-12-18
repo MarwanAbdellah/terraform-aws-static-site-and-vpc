@@ -86,7 +86,35 @@ Each folder has its own README with details.
 
 ## 🚀 Getting Started
 
-**Prerequisites:** Terraform CLI, Git, and an AWS account with credentials set through `aws configure` or environment variables (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`). Never put keys in `.tf` files.
+**Prerequisites:** [Terraform CLI](https://developer.hashicorp.com/terraform/install), [AWS CLI](https://aws.amazon.com/cli/), Git, and an AWS account.
+
+### 🔑 Setting Up AWS Credentials
+
+Credentials never live in this repo. Terraform's AWS provider reads them from your machine, so no `.tf` file contains a key.
+
+1. In the AWS console, create an **IAM user** (not the root user) with programmatic access and an access key.
+2. Store the key with the AWS CLI:
+   ```bash
+   aws configure
+   ```
+   It asks for the access key ID, secret access key, default region (`eu-central-1`) and output format, and saves them to `~/.aws/credentials` (outside the repo).
+3. Check that it works:
+   ```bash
+   aws sts get-caller-identity
+   ```
+
+**Alternative: environment variables** (last for the current terminal session only):
+
+```powershell
+$env:AWS_ACCESS_KEY_ID     = "<your-access-key-id>"
+$env:AWS_SECRET_ACCESS_KEY = "<your-secret-access-key>"
+$env:AWS_DEFAULT_REGION    = "eu-central-1"
+```
+
+> 🔒 Never commit keys, `*.tfvars` or `*.tfstate` files. The `.gitignore` already excludes them. State files can contain sensitive values in plain text.
+
+### ▶️ Deploy
+
 
 ```bash
 cd part1-s3-website        # or part2-vpc-stack
