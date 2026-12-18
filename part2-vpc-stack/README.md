@@ -38,4 +38,4 @@ terraform destroy
 
 Check in the AWS console: 1 public subnet, 1 private subnet, 3 instances in the right subnets, and no public IP on the two private instances.
 
-> ⚠️ 3 EC2 instances cost money while running. Destroy after taking screenshots.
+> ⚠️ 3 EC2 instances cost money while running. Run `terraform destroy` when you are finished.

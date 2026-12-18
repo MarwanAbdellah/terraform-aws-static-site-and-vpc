@@ -19,7 +19,7 @@ graph TD
 
 - **Public subnet:** `map_public_ip_on_launch = true`, route table sends `0.0.0.0/0` to the Internet Gateway.
 - **Private subnet:** route table has no internet route (local only).
-- **Public security group:** HTTP 80 and SSH 22 from `0.0.0.0/0`. SSH is open because the assignment asks for it; restrict it in real use.
+- **Public security group:** HTTP 80 and SSH 22 from `0.0.0.0/0`. SSH is open to the world for demo purposes; restrict it in real use.
 - **Private security group:** ports 8080 (backend) and 3306 (database) allowed only from the public security group (`security_groups`, not a CIDR).
 - **AMI:** latest Ubuntu 22.04 LTS from Canonical (`099720109477`) via `data "aws_ami"`, unless `ami_id` is set.
 
