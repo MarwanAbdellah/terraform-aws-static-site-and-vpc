@@ -78,7 +78,7 @@ resource "aws_security_group" "public" {
   }
 
   ingress {
-    description = "SSH (open per assignment; restrict in real use)"
+    description = "SSH (open for demo; restrict in real use)"
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"

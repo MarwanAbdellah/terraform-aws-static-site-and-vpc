@@ -6,7 +6,7 @@
 [![Amazon EC2](https://img.shields.io/badge/Amazon-EC2-FF9900.svg)](https://aws.amazon.com/ec2/)
 [![Amazon VPC](https://img.shields.io/badge/Amazon-VPC-8C4FFF.svg)](https://aws.amazon.com/vpc/)
 
-**Terraform on AWS** provisions two real AWS architectures with Infrastructure as Code and no console clicking: a **public static website on S3**, and a **reusable two-tier VPC module** with one public web server and two private backend servers. Built for the Route Academy MLOps course assessment.
+**Terraform on AWS** provisions two real AWS architectures with Infrastructure as Code and no console clicking: a **public static website on S3**, and a **reusable two-tier VPC module** with one public web server and two private backend servers.
 
 ---
 
@@ -123,4 +123,4 @@ terraform apply
 terraform destroy          # tear everything down when finished
 ```
 
-> ⚠️ Part 2 creates 3 EC2 instances that cost money while running. Destroy after taking screenshots.
+> ⚠️ Part 2 creates 3 EC2 instances that cost money while running. Run `terraform destroy` when you are finished.
