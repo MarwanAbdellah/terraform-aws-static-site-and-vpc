@@ -34,9 +34,9 @@
 ```mermaid
 graph TD
     U[Internet] -->|HTTP| S3[Part 1: S3 static website]
-    U -->|HTTP 80 / SSH 22| W
+    U -->|HTTP 80 / SSH 22| IGW
     subgraph V["VPC 10.0.0.0/16"]
-        IGW[Internet Gateway] --- W
+        IGW[Internet Gateway] --> W
         subgraph PU["Public subnet 10.0.1.0/24"]
             W[EC2 web]
         end
@@ -47,7 +47,6 @@ graph TD
         W -->|8080| B
         W -->|3306| D
     end
-    U --- IGW
 ```
 
 ---
