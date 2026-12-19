@@ -15,6 +15,8 @@ resource "random_id" "suffix" {
 
 resource "aws_s3_bucket" "site" {
   bucket = "${var.bucket_prefix}-${random_id.suffix.hex}"
+  # Lets terraform destroy delete the bucket even if it still holds files.
+  force_destroy = true
 }
 
 resource "aws_s3_bucket_website_configuration" "site" {
